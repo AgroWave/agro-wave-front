@@ -21,15 +21,17 @@ import { ScenariosPage } from "../features/scenarios/ScenariosPage";
 import { SimulationComparePage } from "../features/simulations/SimulationComparePage";
 import { SimulationDetailPage } from "../features/simulations/SimulationDetailPage";
 import { SimulationsPage } from "../features/simulations/SimulationsPage";
+import { t } from "../i18n";
 import { ProtectedRoute, PublicOnlyRoute } from "./guards";
 
 function LoginPage() {
   const navigate = useNavigate();
-  const { setAuth } = useAuthStore();
+  const { setAuth, sessionExpired } = useAuthStore();
 
   return (
     <AuthLayout>
       <LoginForm
+        notice={sessionExpired ? t("auth.session_expired") : undefined}
         onSuccess={(authToken, authUser) => {
           setAuth(authToken, authUser);
           navigate("/profiles");
