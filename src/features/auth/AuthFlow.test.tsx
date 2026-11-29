@@ -58,6 +58,23 @@ describe("AC-01-11 auth pages and form validations", () => {
     expect(await screen.findByText(t("auth.errors.InvalidCredentials"))).toBeInTheDocument();
   });
 
+  it("ac08_06 login 401 is not treated as session expiry", async () => {
+    vi.spyOn(global, "fetch").mockResolvedValueOnce({
+      ok: false,
+      status: 401,
+      json: async () => ({ code: "InvalidCredentials", detail: "Invalid email or password" }),
+    } as Response);
+
+    render(<App />);
+
+    fireEvent.change(screen.getByLabelText(t("auth.email_label")), { target: { value: "wrong@example.com" } });
+    fireEvent.change(screen.getByLabelText(t("auth.password_label")), { target: { value: "WrongPassword123!" } });
+    fireEvent.click(screen.getByRole("button", { name: t("auth.login_button") }));
+
+    expect(await screen.findByText(t("auth.errors.InvalidCredentials"))).toBeInTheDocument();
+    expect(screen.queryByText(t("auth.session_expired"))).not.toBeInTheDocument();
+  });
+
   it("handles forgot-password flow with success notification", async () => {
     vi.spyOn(global, "fetch").mockResolvedValueOnce({
       ok: true,

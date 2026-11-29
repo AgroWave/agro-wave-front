@@ -14,6 +14,7 @@
   "auth": {
     "login_title": "Iniciar Sesión",
     "login_subtitle": "Ingresa a la plataforma AGROWAVE para gestionar tus enlaces LPWAN.",
+    "session_expired": "Tu sesión expiró. Inicia sesión de nuevo.",
     "register_title": "Crear Cuenta",
     "register_subtitle": "Regístrate para simular balances de enlace y cobertura.",
     "forgot_password_title": "Recuperar Contraseña",

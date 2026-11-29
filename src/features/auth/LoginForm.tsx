@@ -21,6 +21,8 @@ const loginSchema = z.object({
 });
 
 export interface LoginFormProps {
+  /** Informational message shown above the form, such as the session-expired notice. */
+  notice?: string;
   onSuccess: (token: string, user: AuthUser) => void;
   onNavigateRegister: () => void;
   onNavigateForgotPassword: () => void;
@@ -32,7 +34,7 @@ export interface LoginFormProps {
  * @returns Rendered login form component.
  */
 export function LoginForm(props: LoginFormProps) {
-  const { onSuccess, onNavigateRegister, onNavigateForgotPassword } = props;
+  const { notice, onSuccess, onNavigateRegister, onNavigateForgotPassword } = props;
   const [email, setEmail] = React.useState("");
 
   const [password, setPassword] = React.useState("");
@@ -78,6 +80,7 @@ export function LoginForm(props: LoginFormProps) {
       </CardHeader>
       <form onSubmit={handleSubmit}>
         <CardContent className="space-y-4">
+          {notice && !serverError && <Alert>{notice}</Alert>}
           {serverError && <Alert variant="destructive">{serverError}</Alert>}
 
           <div className="space-y-1.5">
